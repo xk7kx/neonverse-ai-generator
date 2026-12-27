@@ -1,0 +1,113 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEONVERSE | AI Character Studio</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080914;color:#f5f3ff;font-family:Arial,sans-serif}
+header{padding:22px 6%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #25213d}
+.logo{font-size:23px;font-weight:900;letter-spacing:3px;color:#bda0ff}
+.logo span{color:#25e6f4}
+nav a{color:#c9c4dc;text-decoration:none;margin-left:17px;font-size:13px}
+.hero{text-align:center;padding:65px 18px 35px}
+.tag{color:#26e5f4;letter-spacing:3px;font-size:11px}
+h1{font-size:clamp(38px,9vw,66px);margin:18px 0;background:linear-gradient(90deg,#bd8cff,#28e7f5);background-clip:text;color:transparent}
+.hero p{color:#aaa7c0;line-height:1.7;max-width:520px;margin: auto}
+main{max-width:850px;margin:25px auto;padding:20px}
+.panel{background:#121426;border:1px solid #34304e;border-radius:18px;padding:24px}
+h2{font-size:21px;margin-top:0}
+label{display:block;color:#bcb6d2;font-size:13px;margin:18px 0 8px}
+input,select,textarea{width:100%;padding:14px;background:#090c19;color:white;border:1px solid #484264;border-radius:9px;font-size:15px}
+textarea{resize:vertical;min-height:90px}
+button{border:0;border-radius:9px;padding:15px 20px;background:linear-gradient(100deg,#914bff,#16cde5);color:white;font-weight:bold;font-size:15px;cursor:pointer;width:100%;margin-top:20px}
+button:hover{filter:brightness(1.15)}
+.result{display:none;margin-top:25px;padding:20px;border:1px solid #51417c;border-radius:14px;background:#0b1020}
+.avatar{height:190px;display:grid;place-items:center;background:radial-gradient(circle,#38205c,#101326 70%);border-radius:12px;font-size:90px}
+.result h3{color:#c9a6ff}
+.note{font-size:12px;color:#a6a1ba;line-height:1.6}
+footer{text-align:center;padding:35px;color:#77738e;font-size:12px}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">NEON<span>VERSE</span></div>
+<nav>
+<a href="#studio">Studio</a>
+<a href="#gallery">Gallery</a>
+</nav>
+</header>
+
+<section class="hero">
+<div class="tag">THE FUTURE OF DIGITAL COLLECTIBLES</div>
+<h1>CREATE YOUR UNIVERSE</h1>
+<p>Imagine your character. Give it a personality. Discover a new digital universe with AI-powered character creation.</p>
+</section>
+
+<main>
+<section class="panel" id="studio">
+<h2>✦ AI CHARACTER GENERATOR</h2>
+<p class="note">Design your own Cyberpunk collectible character.</p>
+
+<label>Character name</label>
+<input id="name" placeholder="Example: Neon Queen">
+
+<label>Character type</label>
+<select id="type">
+<option>Cyberpunk warrior</option>
+<option>Android queen</option>
+<option>Futuristic robot</option>
+<option>Cybernetic animal</option>
+<option>Space explorer</option>
+<option>Neon assassin</option>
+</select>
+
+<label>Visual style</label>
+<select id="style">
+<option>Futuristic 3D</option>
+<option>Dark cyberpunk</option>
+<option>Neon fantasy</option>
+<option>Luxury sci-fi</option>
+</select>
+
+<label>Describe your character</label>
+<textarea id="prompt" placeholder="Silver hair, violet eyes, futuristic armor, neon city..."></textarea>
+
+<button onclick="generate()">CREATE CHARACTER ✦</button>
+
+<div class="result" id="result">
+<div class="avatar">🤖</div>
+<h3 id="characterName">Your character</h3>
+<p id="characterInfo"></p>
+<p class="note">Concept preview. AI image generation will be connected in a future version.</p>
+</div>
+</section>
+
+<section class="panel" id="gallery" style="margin-top:22px">
+<h2>✧ DIGITAL COLLECTIONS</h2>
+<p class="note">Discover original characters and exclusive digital collectibles.</p>
+<p style="color:#bda0ff">COMING SOON</p>
+</section>
+</main>
+
+<footer>
+NEONVERSE © 2026 · CREATE YOUR OWN UNIVERSE
+<br><br>Digital character studio · Built for the future
+</footer>
+
+<script>
+function generate(){
+const name=document.getElementById('name').value.trim()||'Unknown Character';
+const type=document.getElementById('type').value;
+const style=document.getElementById('style').value;
+const prompt=document.getElementById('prompt').value;
+document.getElementById('characterName').textContent=name;
+document.getElementById('characterInfo').textContent=
+type+' · '+style+' · '+(prompt||'A new futuristic creation');
+document.getElementById('result').style.display='block';
+}
+</script>
+</body>
+</html>
