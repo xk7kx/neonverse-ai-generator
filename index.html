@@ -1,113 +1,163 @@
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NEONVERSE | AI Character Studio</title>
+<title>NEONVERSE | Character Studio</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#080914;color:#f5f3ff;font-family:Arial,sans-serif}
-header{padding:22px 6%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #25213d}
-.logo{font-size:23px;font-weight:900;letter-spacing:3px;color:#bda0ff}
-.logo span{color:#25e6f4}
-nav a{color:#c9c4dc;text-decoration:none;margin-left:17px;font-size:13px}
-.hero{text-align:center;padding:65px 18px 35px}
-.tag{color:#26e5f4;letter-spacing:3px;font-size:11px}
-h1{font-size:clamp(38px,9vw,66px);margin:18px 0;background:linear-gradient(90deg,#bd8cff,#28e7f5);background-clip:text;color:transparent}
-.hero p{color:#aaa7c0;line-height:1.7;max-width:520px;margin: auto}
-main{max-width:850px;margin:25px auto;padding:20px}
-.panel{background:#121426;border:1px solid #34304e;border-radius:18px;padding:24px}
-h2{font-size:21px;margin-top:0}
-label{display:block;color:#bcb6d2;font-size:13px;margin:18px 0 8px}
-input,select,textarea{width:100%;padding:14px;background:#090c19;color:white;border:1px solid #484264;border-radius:9px;font-size:15px}
-textarea{resize:vertical;min-height:90px}
-button{border:0;border-radius:9px;padding:15px 20px;background:linear-gradient(100deg,#914bff,#16cde5);color:white;font-weight:bold;font-size:15px;cursor:pointer;width:100%;margin-top:20px}
-button:hover{filter:brightness(1.15)}
-.result{display:none;margin-top:25px;padding:20px;border:1px solid #51417c;border-radius:14px;background:#0b1020}
-.avatar{height:190px;display:grid;place-items:center;background:radial-gradient(circle,#38205c,#101326 70%);border-radius:12px;font-size:90px}
-.result h3{color:#c9a6ff}
-.note{font-size:12px;color:#a6a1ba;line-height:1.6}
-footer{text-align:center;padding:35px;color:#77738e;font-size:12px}
+body{margin:0;background:#080914;color:#f5f4ff;font-family:Arial,sans-serif}
+header{padding:20px 6%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #25263c}
+.logo{font-size:25px;font-weight:900;letter-spacing:2px;background:linear-gradient(90deg,#bd8cff,#22e6ed);color:transparent;background-clip:text}
+nav a{color:#ddd;text-decoration:none;margin-left:15px;font-size:14px}
+.hero{text-align:center;padding:55px 18px 30px}
+.tag{color:#22e6ed;letter-spacing:4px;font-size:12px}
+h1{font-size:clamp(38px,9vw,65px);margin:18px 0;background:linear-gradient(90deg,#b58aff,#25e6ed);color:transparent;background-clip:text}
+.hero p{color:#aaaabe;line-height:1.7}
+button,select,input{font:inherit}
+button{border:0;border-radius:10px;padding:13px 18px;background:linear-gradient(90deg,#9c64ff,#21cfe2);color:white;font-weight:bold;cursor:pointer}
+section{padding:25px 6%}
+h2{font-size:24px}
+.sub{color:#9999ad;font-size:14px}
+.filters{display:flex;gap:9px;flex-wrap:wrap;margin:20px 0}
+.filters button{background:#191a2d;border:1px solid #35364c;color:#ddd;padding:10px 13px}
+.filters button.active{background:#6240a5;border-color:#ad83ff}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.card{background:#141526;border:1px solid #303149;border-radius:15px;overflow:hidden}
+.art{height:205px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;background:radial-gradient(circle at 50% 40%,var(--glow),#111326 65%)}
+.art:before{content:"";position:absolute;width:135px;height:165px;border-radius:48% 48% 35% 35%;background:linear-gradient(135deg,var(--light),var(--dark));box-shadow:0 0 35px var(--glow);border:2px solid #ffffff55}
+.art:after{content:"";position:absolute;width:100px;height:38px;top:66px;border-radius:50%;border:5px solid var(--glow);box-shadow:0 0 15px var(--glow)}
+.face{position:relative;z-index:2;font-size:75px;filter:drop-shadow(0 5px 12px #000)}
+.rarity{position:absolute;top:10px;left:10px;font-size:10px;letter-spacing:1px;background:#090a18cc;padding:7px 9px;border-radius:20px;color:#e5c4ff}
+.card-info{padding:13px}
+.card-info h3{margin:0 0 7px;font-size:16px}
+.card-info p{margin:0;color:#9b9bae;font-size:12px}
+.card-info button{width:100%;margin-top:12px;padding:10px;font-size:12px}
+.studio{background:#131426;border:1px solid #34354d;border-radius:18px;padding:20px}
+label{display:block;color:#b9b9cd;font-size:13px;margin:15px 0 7px}
+input,select{width:100%;padding:13px;background:#090a16;border:1px solid #41425b;border-radius:9px;color:white}
+.preview{margin-top:18px;border-radius:15px;overflow:hidden}
+#previewArt{height:280px}
+.result{text-align:center;color:#aaa;margin:12px 0}
+footer{text-align:center;color:#77778e;padding:35px;font-size:12px}
+@media(min-width:650px){.grid{grid-template-columns:repeat(4,1fr)}.art{height:250px}}
 </style>
 </head>
 <body>
 <header>
-<div class="logo">NEON<span>VERSE</span></div>
-<nav>
-<a href="#studio">Studio</a>
-<a href="#gallery">Gallery</a>
-</nav>
+<div class="logo">NEONVERSE</div>
+<nav><a href="#studio">Studio</a><a href="#gallery">Gallery</a></nav>
 </header>
 
-<section class="hero">
+<div class="hero">
 <div class="tag">THE FUTURE OF DIGITAL COLLECTIBLES</div>
 <h1>CREATE YOUR UNIVERSE</h1>
-<p>Imagine your character. Give it a personality. Discover a new digital universe with AI-powered character creation.</p>
+<p>Imagine your character. Give it a personality.<br>Discover a new digital universe.</p>
+<button onclick="document.querySelector('#studio').scrollIntoView({behavior:'smooth'})">ENTER THE STUDIO ✦</button>
+</div>
+
+<section id="gallery">
+<h2>✦ CHARACTER COLLECTION</h2>
+<p class="sub">Explore the NEONVERSE universe.</p>
+<div class="filters">
+<button class="active" onclick="filterCards('all',this)">All</button>
+<button onclick="filterCards('Queen',this)">Queens</button>
+<button onclick="filterCards('Warrior',this)">Warriors</button>
+<button onclick="filterCards('Android',this)">Androids</button>
+<button onclick="filterCards('Creature',this)">Creatures</button>
+</div>
+<div class="grid" id="galleryGrid"></div>
 </section>
 
-<main>
-<section class="panel" id="studio">
-<h2>✦ AI CHARACTER GENERATOR</h2>
-<p class="note">Design your own Cyberpunk collectible character.</p>
-
+<section id="studio">
+<h2>✧ YOUR CHARACTER STUDIO</h2>
+<p class="sub">Create a new collectible combination.</p>
+<div class="studio">
 <label>Character name</label>
-<input id="name" placeholder="Example: Neon Queen">
-
+<input id="name" placeholder="Your character name">
 <label>Character type</label>
 <select id="type">
-<option>Cyberpunk warrior</option>
-<option>Android queen</option>
-<option>Futuristic robot</option>
-<option>Cybernetic animal</option>
-<option>Space explorer</option>
-<option>Neon assassin</option>
+<option>Queen</option><option>Warrior</option><option>Android</option><option>Creature</option>
 </select>
-
-<label>Visual style</label>
-<select id="style">
-<option>Futuristic 3D</option>
-<option>Dark cyberpunk</option>
-<option>Neon fantasy</option>
-<option>Luxury sci-fi</option>
+<label>Universe</label>
+<select id="universe">
+<option>Cyberpunk</option><option>Royal Future</option><option>Dark Galaxy</option><option>Neon Fantasy</option>
 </select>
-
-<label>Describe your character</label>
-<textarea id="prompt" placeholder="Silver hair, violet eyes, futuristic armor, neon city..."></textarea>
-
-<button onclick="generate()">CREATE CHARACTER ✦</button>
-
-<div class="result" id="result">
-<div class="avatar">🤖</div>
-<h3 id="characterName">Your character</h3>
-<p id="characterInfo"></p>
-<p class="note">Concept preview. AI image generation will be connected in a future version.</p>
+<label>Rarity</label>
+<select id="rarity">
+<option>Common</option><option>Rare</option><option>Epic</option><option>Legendary</option>
+</select>
+<button style="width:100%;margin-top:20px" onclick="generate()">✦ GENERATE CHARACTER</button>
+<div class="preview">
+<div class="art" id="previewArt" style="--glow:#bd70ff;--light:#b98cff;--dark:#202052">
+<div class="face" id="previewFace">👑</div>
+</div>
+</div>
+<h3 id="previewName" style="text-align:center">YOUR NEW CHARACTER</h3>
+<p class="result" id="previewDetails">Choose your character options.</p>
 </div>
 </section>
 
-<section class="panel" id="gallery" style="margin-top:22px">
-<h2>✧ DIGITAL COLLECTIONS</h2>
-<p class="note">Discover original characters and exclusive digital collectibles.</p>
-<p style="color:#bda0ff">COMING SOON</p>
-</section>
-</main>
-
-<footer>
-NEONVERSE © 2026 · CREATE YOUR OWN UNIVERSE
-<br><br>Digital character studio · Built for the future
-</footer>
+<footer>NEONVERSE © 2026 · DIGITAL WORLDS · UNIQUE IDENTITIES</footer>
 
 <script>
-function generate(){
-const name=document.getElementById('name').value.trim()||'Unknown Character';
-const type=document.getElementById('type').value;
-const style=document.getElementById('style').value;
-const prompt=document.getElementById('prompt').value;
-document.getElementById('characterName').textContent=name;
-document.getElementById('characterInfo').textContent=
-type+' · '+style+' · '+(prompt||'A new futuristic creation');
-document.getElementById('result').style.display='block';
+const characters=[
+{name:"Cyber Queen",type:"Queen",rarity:"Legendary",emoji:"👸",glow:"#c56cff",light:"#e7b6ff",dark:"#40205d"},
+{name:"Neon Warrior",type:"Warrior",rarity:"Epic",emoji:"⚔️",glow:"#20dfff",light:"#62eaff",dark:"#153b70"},
+{name:"Shadow Android",type:"Android",rarity:"Rare",emoji:"🤖",glow:"#8c76ff",light:"#a5a1ff",dark:"#25235c"},
+{name:"Cyber Wolf",type:"Creature",rarity:"Legendary",emoji:"🐺",glow:"#27eddb",light:"#8dfff1",dark:"#145b62"},
+{name:"Scarlet Empress",type:"Queen",rarity:"Epic",emoji:"👑",glow:"#ff4b80",light:"#ff9db7",dark:"#691b46"},
+{name:"Galaxy Knight",type:"Warrior",rarity:"Rare",emoji:"🛡️",glow:"#e5bd53",light:"#ffe59a",dark:"#69501b"},
+{name:"Digital Angel",type:"Android",rarity:"Epic",emoji:"😇",glow:"#76aaff",light:"#c1e3ff",dark:"#24477e"},
+{name:"Crystal Dragon",type:"Creature",rarity:"Legendary",emoji:"🐉",glow:"#a77aff",light:"#d4b5ff",dark:"#39205f"}
+];
+const grid=document.getElementById("galleryGrid");
+function render(list){
+grid.innerHTML="";
+list.forEach(c=>{
+const el=document.createElement("div");
+el.className="card";
+el.innerHTML=`<div class="art" style="--glow:${c.glow};--light:${c.light};--dark:${c.dark}">
+<span class="rarity">${c.rarity.toUpperCase()}</span><div class="face">${c.emoji}</div></div>
+<div class="card-info"><h3>${c.name}</h3><p>${c.type} · NEONVERSE</p>
+<button onclick="selectCharacter('${c.name}')">SELECT CHARACTER</button></div>`;
+grid.appendChild(el);
+});
 }
+function filterCards(type,btn){
+document.querySelectorAll(".filters button").forEach(b=>b.classList.remove("active"));
+btn.classList.add("active");
+render(type==="all"?characters:characters.filter(c=>c.type===type));
+}
+function selectCharacter(name){
+const c=characters.find(x=>x.name===name);
+document.getElementById("name").value=c.name;
+document.getElementById("type").value=c.type;
+document.getElementById("rarity").value=c.rarity;
+showPreview(c);
+document.querySelector("#studio").scrollIntoView({behavior:"smooth"});
+}
+function showPreview(c){
+const art=document.getElementById("previewArt");
+art.style.setProperty("--glow",c.glow);
+art.style.setProperty("--light",c.light);
+art.style.setProperty("--dark",c.dark);
+document.getElementById("previewFace").textContent=c.emoji;
+document.getElementById("previewName").textContent=c.name;
+document.getElementById("previewDetails").textContent=c.type+" · "+c.rarity+" · "+document.getElementById("universe").value;
+}
+function generate(){
+const type=document.getElementById("type").value;
+const rarity=document.getElementById("rarity").value;
+const universe=document.getElementById("universe").value;
+const pool=characters.filter(c=>c.type===type);
+const c=pool[Math.floor(Math.random()*pool.length)];
+c.rarity=rarity;
+c.name=document.getElementById("name").value.trim()||c.name;
+showPreview(c);
+}
+render(characters);
 </script>
 </body>
 </html>
